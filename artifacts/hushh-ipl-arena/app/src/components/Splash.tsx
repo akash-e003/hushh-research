@@ -26,20 +26,20 @@ export default function Splash({ onStart, user }: SplashProps) {
           initial={{ y: -50, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: 0.2 }}
-          className="relative mb-12"
+          className="relative mb-10"
         >
-          <div className="w-32 h-32 rounded-3xl flex flex-col items-center justify-center" style={{ background: 'var(--color-surface-elevated)', border: '1px solid var(--color-border)', boxShadow: '0 20px 60px rgba(0, 0, 0, 0.35)' }}>
-            <span className="text-6xl drop-shadow-xl" style={{ filter: 'drop-shadow(0 0 20px rgba(183, 255, 60, 0.25))' }}>🏏</span>
+          <div className="apple-glass w-28 h-28 rounded-3xl flex flex-col items-center justify-center">
+            <span className="text-[34px] font-semibold tracking-[-0.05em]" style={{ color: 'var(--color-cta-primary)' }}>ipl</span>
           </div>
         </motion.div>
 
         <motion.h1
-          className="cred-heading-hero lowercase mb-3"
+          className="cred-heading-hero mb-3"
           initial={{ scale: 0.9, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ delay: 0.4 }}
         >
-          hushh hand cricket
+          hushh IPL arena
         </motion.h1>
 
         <motion.p
@@ -48,7 +48,7 @@ export default function Splash({ onStart, user }: SplashProps) {
           animate={{ opacity: 1 }}
           transition={{ delay: 0.6 }}
         >
-          track your games, score high, and earn exclusive rewards in one premium view.
+          One-over ranked cricket, rewards, and live stats in a clean match view.
         </motion.p>
       </div>
 
@@ -60,11 +60,11 @@ export default function Splash({ onStart, user }: SplashProps) {
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: 0.8 }}
         >
-          {user ? "let's play" : "login with google"}
+          {user ? "Continue" : "Sign in with Google"}
         </motion.button>
 
         <div className="cred-label">
-          Winners announced daily at 11:59 PM IST
+          Rewards close daily at 11:59 PM IST
         </div>
       </div>
     </motion.div>

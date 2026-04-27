@@ -202,7 +202,7 @@ export default function Dashboard({ profile, onPlay, onPractice, onReplayMatch, 
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="w-full flex-1 flex flex-col lg:flex-row gap-4 lg:gap-8 p-4 lg:p-12 pb-24 lg:pb-12 overflow-y-auto lg:overflow-visible scrollbar-none relative text-[#F4F4F5]"
+      className="w-full flex-1 flex flex-col lg:flex-row gap-4 lg:gap-8 p-4 lg:p-12 pb-24 lg:pb-12 overflow-y-auto lg:overflow-visible scrollbar-none relative"
       style={{ backgroundColor: 'var(--color-bg-screen)' }}
     >
       {/* Notification Toast Layer */}
@@ -215,12 +215,12 @@ export default function Dashboard({ profile, onPlay, onPractice, onReplayMatch, 
               animate={{ x: 0, opacity: 1 }}
               exit={{ x: 50, opacity: 0 }}
               className={cn(
-                "p-4 rounded-2xl shadow-2xl border-2 flex items-center gap-3 backdrop-blur-md",
-                n.type === 'reward' ? "bg-black text-white border-black" : "bg-white border-black border text-black"
+                "p-4 rounded-2xl border flex items-center gap-3 backdrop-blur-md",
+                n.type === 'reward' ? "apple-glass text-white" : "apple-glass text-[var(--color-text-primary)]"
               )}
             >
-              {n.type === 'reward' ? <Gift className="w-5 h-5 text-[#FF2D55]" /> : <Bell className="w-5 h-5 text-[#FFCC00]" />}
-              <span className="font-black uppercase text-[10px] tracking-widest">{n.text}</span>
+              {n.type === 'reward' ? <Gift className="w-5 h-5 text-[var(--color-pink)]" /> : <Bell className="w-5 h-5 text-[var(--color-gold)]" />}
+              <span className="font-semibold text-sm">{n.text}</span>
             </motion.div>
           ))}
         </AnimatePresence>
@@ -231,7 +231,7 @@ export default function Dashboard({ profile, onPlay, onPractice, onReplayMatch, 
         {/* Top Bar */}
         <div className="flex items-center justify-between mt-0 lg:mt-4 mb-10 bg-transparent">
           <div>
-             <h3 className="text-xl leading-tight lowercase font-medium" style={{ color: 'var(--color-text-secondary)' }}>good evening, {profile.displayName.split(' ')[0]}</h3>
+             <h3 className="text-xl leading-tight font-medium" style={{ color: 'var(--color-text-secondary)' }}>Good evening, {profile.displayName.split(' ')[0]}</h3>
           </div>
           <div className="flex gap-3">
             <button
@@ -242,7 +242,7 @@ export default function Dashboard({ profile, onPlay, onPractice, onReplayMatch, 
             </button>
             <button
               onClick={() => setShowLogoutConfirm(true)}
-              className="w-11 h-11 rounded-xl flex items-center justify-center text-lg font-bold uppercase transition-colors"
+              className="w-11 h-11 rounded-xl flex items-center justify-center text-lg font-semibold transition-colors"
               style={{ background: 'var(--color-surface-elevated)', border: '1px solid var(--color-border)', color: 'var(--color-text-primary)' }}
             >
               {profile.displayName[0]}
@@ -252,15 +252,15 @@ export default function Dashboard({ profile, onPlay, onPractice, onReplayMatch, 
 
         {/* Hero Section */}
         <div className="mb-8">
-          <div className="cred-label mb-2">MEMBER DASHBOARD</div>
-          <h2 className="cred-heading-hero mb-3 lowercase">play smarter</h2>
-          <p className="cred-subheading lowercase">track your games, win rewards, and climb the ranks in one premium view.</p>
+          <div className="cred-label mb-2">Member dashboard</div>
+          <h2 className="cred-heading-hero mb-3">Play smarter</h2>
+          <p className="cred-subheading">Track games, rewards, and rank without the noise.</p>
         </div>
 
         {/* Hero Card / Level Progress */}
         <div className="cred-card mb-6">
            <div className="flex justify-between items-center mb-3">
-             <span className="cred-label">SCOUT EXPERIENCE</span>
+             <span className="cred-label">Scout experience</span>
              <span className="cred-label" style={{ color: 'var(--color-text-primary)' }}>{(profile.xp || 0) % 1000} / 1000 XP</span>
            </div>
            <div className="h-2 w-full rounded-full overflow-hidden" style={{ background: 'var(--color-surface-deep)' }}>
@@ -273,7 +273,7 @@ export default function Dashboard({ profile, onPlay, onPractice, onReplayMatch, 
            </div>
            <div className="mt-4 flex items-center gap-2">
               <div className="px-2 py-1 rounded shadow-sm" style={{ background: 'var(--color-surface-deep)', border: '1px solid var(--color-border)', color: 'var(--color-text-primary)', fontSize: '11px', fontWeight: 600, letterSpacing: '0.5px' }}>
-                LEVEL {Math.floor((profile.xp || 0) / 1000) + 1}
+                Level {Math.floor((profile.xp || 0) / 1000) + 1}
               </div>
            </div>
         </div>
@@ -281,17 +281,17 @@ export default function Dashboard({ profile, onPlay, onPractice, onReplayMatch, 
         {/* Career Stats */}
         <div className="cred-card mb-6 grid grid-cols-3 gap-2 text-center">
           <div>
-            <span className="cred-label block mb-2">WIN RATE</span>
+            <span className="cred-label block mb-2">Win rate</span>
             <div className="cred-large-number">{profile.totalGamesPlayed ? Math.round((profile.totalWins / profile.totalGamesPlayed) * 100) : 0}%</div>
             <div className="cred-label mt-2" style={{ textTransform: 'lowercase' }}>{profile.totalWins}w - {(profile.totalGamesPlayed || 0) - profile.totalWins}l</div>
           </div>
           <div style={{ borderLeft: '1px solid var(--color-border)', borderRight: '1px solid var(--color-border)' }}>
-            <span className="cred-label block mb-2">AVG RUNS</span>
+            <span className="cred-label block mb-2">Avg runs</span>
             <div className="cred-large-number">{profile.totalGamesPlayed ? Math.round(profile.totalRuns / profile.totalGamesPlayed) : 0}</div>
             <div className="cred-label mt-2" style={{ textTransform: 'lowercase' }}>{profile.totalGamesPlayed || 0} games</div>
           </div>
           <div>
-            <span className="cred-label block mb-2">BEST SCORE</span>
+            <span className="cred-label block mb-2">Best score</span>
             <div className="cred-large-number">{profile.highestScore || 0}</div>
             <div className="cred-label mt-2" style={{ textTransform: 'lowercase' }}>all time</div>
           </div>
@@ -301,19 +301,19 @@ export default function Dashboard({ profile, onPlay, onPractice, onReplayMatch, 
         <div className="relative mb-8 z-10 w-full">
            <div
              onClick={onOpenLeaderboard}
-             className="bg-white rounded-[32px] p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 cursor-pointer hover:shadow-lg transition-all border border-[#E5E5EA] shadow-[0_8px_30px_rgb(0,0,0,0.04)]"
+             className="apple-glass p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 cursor-pointer transition-all"
            >
               <div className="flex items-center gap-4">
                 <div className="w-10 h-10 sm:w-12 sm:h-12 flex-shrink-0 bg-white/20 rounded-2xl flex items-center justify-center backdrop-blur-sm">
                   <Trophy className="w-5 h-5 sm:w-6 sm:h-6 text-[#FFCC00]" />
                 </div>
                 <div>
-                  <h3 className="text-black font-black uppercase tracking-widest mb-1 text-xs sm:text-sm">Global Leaderboard</h3>
-                  <p className="text-black/60 font-bold uppercase text-[9px] sm:text-[10px] tracking-wider leading-tight">Top 5 players by 11:59 PM unlock exclusive rewards</p>
+                  <h3 className="text-[var(--color-text-primary)] font-semibold mb-1 text-base">Global leaderboard</h3>
+                  <p className="text-[var(--color-text-secondary)] text-sm leading-tight">Top five players unlock daily rewards.</p>
                 </div>
               </div>
-              <div className="w-full sm:w-auto flex items-center justify-center gap-2 bg-[#F2F2F7] px-3 py-2 sm:py-1.5 rounded-full text-black text-[10px] font-black uppercase tracking-widest">
-                View Ranks <Star className="w-3 h-3 fill-[#FFCC00] text-[#FFCC00]" />
+              <div className="w-full sm:w-auto flex items-center justify-center gap-2 bg-[var(--color-surface-elevated)] px-3 py-2 sm:py-1.5 rounded-full text-[var(--color-text-primary)] text-sm font-semibold">
+                View ranks <Star className="w-3 h-3 fill-[var(--color-gold)] text-[var(--color-gold)]" />
               </div>
            </div>
 
@@ -323,10 +323,10 @@ export default function Dashboard({ profile, onPlay, onPractice, onReplayMatch, 
                  initial={{ opacity: 0, y: -20, scale: 0.95 }}
                  animate={{ opacity: 1, y: 12, scale: 1 }}
                  exit={{ opacity: 0, y: -10, scale: 0.95 }}
-                 className="absolute -bottom-10 left-1/2 -translate-x-1/2 bg-black border border-white/20 text-white px-5 py-2.5 rounded-full shadow-2xl flex items-center gap-2 whitespace-nowrap z-20 pointer-events-none"
+                 className="absolute -bottom-10 left-1/2 -translate-x-1/2 apple-glass text-white px-5 py-2.5 rounded-full flex items-center gap-2 whitespace-nowrap z-20 pointer-events-none"
                >
                   <div className="w-2 h-2 bg-white rounded-full animate-pulse" />
-                  <span className="text-[10px] uppercase font-black tracking-widest">{leaderboardNudge}</span>
+                  <span className="text-sm font-semibold">{leaderboardNudge}</span>
                </motion.div>
              )}
            </AnimatePresence>
@@ -344,18 +344,20 @@ export default function Dashboard({ profile, onPlay, onPractice, onReplayMatch, 
                   ? "cursor-pointer border-[var(--color-gold)] shadow-[0_16px_40px_rgba(215,181,109,0.22)]"
                   : "cursor-default border-[var(--color-border)] opacity-60",
               )}
-              style={canClaimDaily ? { background: 'linear-gradient(135deg, var(--color-gold) 0%, #8F6F2F 100%)' } : { background: 'var(--color-surface-elevated)' }}
+              style={canClaimDaily
+                ? { background: 'rgba(255, 214, 10, 0.18)', borderColor: 'rgba(255, 214, 10, 0.34)' }
+                : { background: 'var(--color-surface-elevated)' }}
             >
                <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 relative z-10 w-full">
                 <div className="flex-1 w-full min-w-0">
-                   <h4 className="cred-label mb-1 truncate" style={{ color: canClaimDaily ? 'rgba(0,0,0,0.6)' : 'var(--color-text-muted)' }}>DAILY TRAINING</h4>
-                   <p className="font-mono text-xl sm:text-2xl font-bold tracking-tighter truncate w-full" style={{ color: canClaimDaily ? '#000000' : 'var(--color-text-primary)' }}>
-                     {canClaimDaily ? "CLAIM 100 XP" : (timeUntilNextClaim ? `READY IN ${timeUntilNextClaim}` : "TRAINED TODAY")}
+                   <h4 className="cred-label mb-1 truncate" style={{ color: canClaimDaily ? 'rgba(255,214,10,0.82)' : 'var(--color-text-muted)' }}>Daily training</h4>
+                   <p className="text-xl sm:text-2xl font-semibold tracking-[-0.02em] truncate w-full" style={{ color: 'var(--color-text-primary)' }}>
+                     {canClaimDaily ? "Claim 100 XP" : (timeUntilNextClaim ? `Ready in ${timeUntilNextClaim}` : "Trained today")}
                    </p>
                 </div>
                 <div className={cn(
                   "w-12 h-12 rounded-xl flex items-center justify-center shrink-0",
-                  canClaimDaily ? "bg-black/10 text-black" : "bg-white/5 text-white/40"
+                  canClaimDaily ? "bg-[rgba(255,214,10,0.18)] text-[var(--color-gold)]" : "bg-white/5 text-white/40"
                 )}>
                   <Gift className="w-6 h-6" />
                 </div>
@@ -364,14 +366,14 @@ export default function Dashboard({ profile, onPlay, onPractice, onReplayMatch, 
 
             <div className="grid grid-cols-2 gap-4">
               <div className="cred-small-card flex flex-col justify-center items-center text-center">
-                <span className="cred-label block mb-2">STREAK</span>
+                <span className="cred-label block mb-2">Streak</span>
                 <div className="flex items-center gap-1.5">
                    <div className="cred-large-number">{profile.streak || 0}</div>
                    <Zap className={cn("w-5 h-5 transition-all", (profile.streak || 0) > 0 ? "fill-[var(--color-warning)] text-[var(--color-warning)]" : "text-[var(--color-text-disabled)]")} />
                 </div>
               </div>
               <div className="cred-small-card flex flex-col justify-center items-center text-center">
-                <span className="cred-label block mb-2">RANKED</span>
+                <span className="cred-label block mb-2">Ranked</span>
                 <div className="cred-large-number">{gamesLeft} <span className="text-xl text-[var(--color-text-muted)]">/ 5</span></div>
               </div>
             </div>
@@ -401,7 +403,7 @@ export default function Dashboard({ profile, onPlay, onPractice, onReplayMatch, 
                 </button>
               ) : (
                 <div className="cred-small-card border border-[var(--color-border-active)]">
-                   <span className="cred-label block text-center mb-3">SELECT DIFFICULTY</span>
+                   <span className="cred-label block text-center mb-3">Select difficulty</span>
                    <div className="flex gap-2">
                       <button onClick={() => onPractice('easy')} className="flex-1 cred-cta-secondary h-10">easy</button>
                       <button onClick={() => onPractice('medium')} className="flex-1 cred-cta-secondary h-10">med</button>
@@ -422,35 +424,33 @@ export default function Dashboard({ profile, onPlay, onPractice, onReplayMatch, 
             </div>
           </div>
 
-          <div className="cred-card flex flex-col justify-between h-full" style={{ background: 'linear-gradient(135deg, var(--color-purple) 0%, #25105F 100%)', border: 'none', position: 'relative', overflow: 'hidden' }}>
-            <div className="absolute top-0 right-0 w-48 h-48 bg-white/5 rounded-full -mr-24 -mt-24 blur-3xl pointer-events-none" />
-
+          <div className="cred-card flex flex-col justify-between h-full" style={{ position: 'relative', overflow: 'hidden' }}>
             <div className="relative z-10">
-              <h3 className="cred-heading-card mb-6 flex items-center gap-3 lowercase">
-                <Award className="w-6 h-6 text-white" /> season rewards
+              <h3 className="cred-heading-card mb-6 flex items-center gap-3">
+                <Award className="w-6 h-6 text-[var(--color-gold)]" /> Season rewards
               </h3>
               <div className="space-y-4">
                 {[
                   { label: 'Smart Watch', icon: '⌚', desc: 'Top Scorer of the Week' },
                   { label: 'Swiggy Voucher', icon: '🥡', desc: 'Daily 5-Match Streak' },
                 ].map((item) => (
-                  <div key={item.label} className="p-4 rounded-2xl flex items-center gap-4 border" style={{ background: 'rgba(255,255,255,0.05)', borderColor: 'rgba(255,255,255,0.1)' }}>
-                    <div className="w-12 h-12 rounded-xl flex items-center justify-center text-2xl shadow-lg bg-white/10 text-white backdrop-blur-md">
+                  <div key={item.label} className="p-4 rounded-2xl flex items-center gap-4 border" style={{ background: 'var(--color-surface-elevated)', borderColor: 'var(--color-border)' }}>
+                    <div className="w-12 h-12 rounded-xl flex items-center justify-center text-2xl bg-white/10 text-white backdrop-blur-md">
                       {item.icon}
                     </div>
                     <div>
-                      <p className="font-bold text-white leading-tight lowercase">{item.label}</p>
-                      <p className="cred-label mt-1 text-white/60">{item.desc}</p>
+                      <p className="font-semibold text-[var(--color-text-primary)] leading-tight">{item.label}</p>
+                      <p className="cred-label mt-1">{item.desc}</p>
                     </div>
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="mt-8 pt-6 border-t flex justify-between items-center relative z-10" style={{ borderColor: 'rgba(255,255,255,0.1)' }}>
+            <div className="mt-8 pt-6 border-t flex justify-between items-center relative z-10" style={{ borderColor: 'var(--color-border)' }}>
               <div className="flex flex-col">
-                <span className="cred-label text-white/60">NEXT REWARD DROP</span>
-                <span className="cred-large-number text-white text-xl mt-1">11:59 PM IST</span>
+                <span className="cred-label">Next reward drop</span>
+                <span className="cred-large-number text-xl mt-1">11:59 PM IST</span>
               </div>
             </div>
           </div>
@@ -458,8 +458,8 @@ export default function Dashboard({ profile, onPlay, onPractice, onReplayMatch, 
 
         {/* Development Roadmap */}
         <div className="cred-card mb-8">
-          <h3 className="cred-heading-card mb-6 flex items-center gap-3 lowercase">
-            <Map className="w-5 h-5 text-[var(--color-text-secondary)]" /> community roadmap
+          <h3 className="cred-heading-card mb-6 flex items-center gap-3">
+            <Map className="w-5 h-5 text-[var(--color-text-secondary)]" /> Roadmap
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {[
@@ -474,11 +474,11 @@ export default function Dashboard({ profile, onPlay, onPractice, onReplayMatch, 
                 <div className="flex justify-between items-center mb-3">
                   <span className={cn(
                     "px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-widest",
-                    item.status === 'live' ? "bg-white text-black" : "bg-black/20 text-[var(--color-text-secondary)]"
+                    item.status === 'live' ? "bg-[var(--color-cta-primary)] text-white" : "bg-[var(--color-surface-deep)] text-[var(--color-text-secondary)]"
                   )}>{item.phase}</span>
-                  {item.status === 'live' && <span className="flex items-center gap-1 text-[9px] font-bold text-white uppercase tracking-widest"><div className="w-1.5 h-1.5 bg-[var(--color-warning)] rounded-full animate-pulse"/> Live</span>}
+                  {item.status === 'live' && <span className="flex items-center gap-1 text-xs font-semibold text-[var(--color-text-primary)]"><div className="w-1.5 h-1.5 bg-[var(--color-warning)] rounded-full animate-pulse"/> Live</span>}
                 </div>
-                <h4 className="font-bold text-white leading-tight mb-1">{item.title}</h4>
+                <h4 className="font-semibold text-[var(--color-text-primary)] leading-tight mb-1">{item.title}</h4>
                 <p className="cred-label" style={{ color: 'var(--color-text-muted)', textTransform: 'lowercase' }}>{item.desc}</p>
               </div>
             ))}
@@ -490,7 +490,7 @@ export default function Dashboard({ profile, onPlay, onPractice, onReplayMatch, 
           <motion.div
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
             className="fixed inset-0 z-[200] flex items-center justify-center p-6"
-            style={{ backgroundColor: 'rgba(0, 0, 0, 0.75)', backdropFilter: 'blur(8px)' }}
+            style={{ backgroundColor: 'rgba(0, 0, 0, 0.52)', backdropFilter: 'blur(18px)' }}
           >
             <motion.div
               initial={{ scale: 0.9, y: 20 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.9, y: 20 }}
@@ -499,8 +499,8 @@ export default function Dashboard({ profile, onPlay, onPractice, onReplayMatch, 
               <div className="w-16 h-16 rounded-xl flex items-center justify-center mx-auto mb-6" style={{ background: 'var(--color-surface-deep)', border: '1px solid var(--color-border)' }}>
                 <LogOut className="w-8 h-8 text-[var(--color-error)]" />
               </div>
-              <h3 className="cred-heading-page mb-2 lowercase">leave arena?</h3>
-              <p className="cred-subheading mb-8 lowercase">your current progression and streak will be preserved.</p>
+              <h3 className="cred-heading-page mb-2">Leave arena?</h3>
+              <p className="cred-subheading mb-8">Your progression and streak will be preserved.</p>
 
               <div className="flex flex-col gap-3">
                 <button
@@ -527,33 +527,32 @@ export default function Dashboard({ profile, onPlay, onPractice, onReplayMatch, 
 
         {/* CPA / Transparency Stats */}
         <div className="cred-card relative overflow-hidden">
-           <div className="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full blur-3xl pointer-events-none" />
            <div className="flex items-center gap-2 mb-1">
              <BarChart2 className="w-5 h-5 text-[var(--color-text-secondary)]" />
-             <h4 className="cred-subheading lowercase font-semibold text-white">cpa daily metrics</h4>
+             <h4 className="cred-subheading font-semibold text-[var(--color-text-primary)]">Daily metrics</h4>
            </div>
-           <p className="cred-label mb-5 ml-7" style={{ color: 'var(--color-text-muted)' }}>RESETS AT 11:59 PM IST</p>
+           <p className="cred-label mb-5 ml-7" style={{ color: 'var(--color-text-muted)' }}>Resets at 11:59 PM IST</p>
 
            <div className="grid grid-cols-2 gap-4 mb-4">
              <div className="cred-small-card flex flex-col items-center justify-center">
                 <span className="cred-large-number text-2xl">{cpaStats.activeMatches.toLocaleString()}</span>
-                <span className="cred-label mt-2">ACTIVE BATTLES</span>
+                <span className="cred-label mt-2">Active battles</span>
              </div>
              <div className="cred-small-card flex flex-col items-center justify-center">
                 <span className="cred-large-number text-2xl">{(cpaStats.totalXpGiven / 1000).toFixed(1)}k</span>
-                <span className="cred-label mt-2">XP GIVEN</span>
+                <span className="cred-label mt-2">XP given</span>
              </div>
            </div>
 
            <div className="p-4 rounded-xl mb-4" style={{ background: 'var(--color-surface-elevated)', border: '1px solid var(--color-border)' }}>
-              <span className="cred-label flex items-center gap-1 mb-2"><Star className="w-3 h-3 fill-[var(--color-gold)] text-[var(--color-gold)]"/> AI INSIGHT</span>
-              <p className="cred-subheading text-white">"{insight}"</p>
+              <span className="cred-label flex items-center gap-1 mb-2"><Star className="w-3 h-3 fill-[var(--color-gold)] text-[var(--color-gold)]"/> Arena insight</span>
+              <p className="cred-subheading text-[var(--color-text-primary)]">"{insight}"</p>
            </div>
 
            <div className="cred-small-card flex items-center justify-between">
              <div className="flex items-center gap-2">
                <Users className="w-5 h-5 text-[var(--color-text-secondary)]" />
-               <span className="cred-label">TOTAL ACCOUNTS</span>
+               <span className="cred-label">Total accounts</span>
              </div>
              <span className="cred-large-number text-xl">{cpaStats.newPlayersToday}</span>
            </div>
@@ -562,12 +561,12 @@ export default function Dashboard({ profile, onPlay, onPractice, onReplayMatch, 
          <div className="cred-card flex-1 flex flex-col min-h-[400px]">
             <div className="flex items-center justify-between mb-6">
                <div>
-                  <h4 className="cred-subheading lowercase font-semibold text-white flex items-center gap-2">
-                    <Activity className="w-4 h-4 text-[var(--color-error)]" /> live stadium
+                  <h4 className="cred-subheading font-semibold text-[var(--color-text-primary)] flex items-center gap-2">
+                    <Activity className="w-4 h-4 text-[var(--color-error)]" /> Live stadium
                   </h4>
                   <div className="flex items-center gap-1.5 mt-2">
                     <div className="w-1.5 h-1.5 rounded-full bg-[var(--color-error)] animate-ping" />
-                    <span className="cred-label">{scoutsCount.toLocaleString()} ONLINE</span>
+                    <span className="cred-label">{scoutsCount.toLocaleString()} online</span>
                   </div>
                </div>
             </div>
@@ -584,7 +583,7 @@ export default function Dashboard({ profile, onPlay, onPractice, onReplayMatch, 
                       >
                         <div className="w-1.5 h-10 rounded-full flex-shrink-0 transition-colors" style={{ background: idx === 0 ? 'var(--color-text-primary)' : 'var(--color-border)' }} />
                         <div>
-                          <p className="cred-subheading lowercase leading-tight mb-1 transition-colors" style={{ color: idx === 0 ? 'var(--color-text-primary)' : 'var(--color-text-secondary)' }}>{activity.text}</p>
+                          <p className="cred-subheading leading-tight mb-1 transition-colors" style={{ color: idx === 0 ? 'var(--color-text-primary)' : 'var(--color-text-secondary)' }}>{activity.text}</p>
                           <p className="cred-label" style={{ color: 'var(--color-text-muted)' }}>{activity.city} • {activity.time}</p>
                         </div>
                       </motion.div>
@@ -593,8 +592,8 @@ export default function Dashboard({ profile, onPlay, onPractice, onReplayMatch, 
                </div>
 
             <div className="mt-6 p-4 rounded-xl" style={{ background: 'var(--color-surface-elevated)', border: '1px solid var(--color-border)' }}>
-               <p className="cred-label mb-2 text-[var(--color-gold)]">COMMUNITY NOTE</p>
-               <p className="cred-subheading lowercase text-white">matchmaking is currently peaking in mumbai and delhi.</p>
+               <p className="cred-label mb-2 text-[var(--color-gold)]">Community note</p>
+               <p className="cred-subheading text-[var(--color-text-primary)]">Matchmaking is currently peaking in Mumbai and Delhi.</p>
             </div>
          </div>
       </div>

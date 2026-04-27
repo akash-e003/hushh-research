@@ -1,39 +1,74 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "Space Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 @layer base {
   :root {
-    --color-bg-main: #010203;
-    --color-bg-screen: #050608;
-    --color-surface-card: #0B0D12;
-    --color-surface-elevated: #12151D;
-    --color-surface-deep: #171A22;
+    color-scheme: dark;
+    --color-bg-main: #000000;
+    --color-bg-screen: #000000;
+    --color-surface-card: rgba(28, 28, 30, 0.92);
+    --color-surface-elevated: rgba(44, 44, 46, 0.88);
+    --color-surface-deep: rgba(58, 58, 60, 0.78);
 
-    --color-border: #252A36;
-    --color-border-active: #4F5BFF;
+    --color-border: rgba(84, 84, 88, 0.42);
+    --color-border-active: #0A84FF;
 
-    --color-text-primary: #F4F4F5;
-    --color-text-secondary: #A3A7B2;
-    --color-text-muted: #6F7480;
-    --color-text-disabled: #454A55;
+    --color-text-primary: #F5F5F7;
+    --color-text-secondary: rgba(235, 235, 245, 0.72);
+    --color-text-muted: rgba(235, 235, 245, 0.48);
+    --color-text-disabled: rgba(235, 235, 245, 0.28);
 
-    --color-cta-primary: #4F5BFF;
-    --color-success: #B7FF3C;
-    --color-gold: #D7B56D;
-    --color-purple: #6D45FF;
-    --color-error: #FF5A5F;
-    --color-warning: #FFB020;
+    --color-cta-primary: #0A84FF;
+    --color-success: #30D158;
+    --color-gold: #FFD60A;
+    --color-purple: #BF5AF2;
+    --color-error: #FF453A;
+    --color-warning: #FF9F0A;
+    --color-pink: #FF375F;
+    --color-cyan: #64D2FF;
+    --color-shadow: rgba(0, 0, 0, 0.28);
+    --apple-radius-card: 26px;
+    --apple-radius-control: 14px;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
   }
 
   body {
     background-color: var(--color-bg-screen);
     color: var(--color-text-primary);
     font-family: var(--font-sans);
+    font-feature-settings: "tnum" 0;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  button,
+  [role="button"] {
+    min-height: 44px;
+    touch-action: manipulation;
+  }
+
+  .uppercase {
+    text-transform: none !important;
+  }
+
+  .tracking-widest,
+  .tracking-\[0\.2em\],
+  .tracking-\[0\.3em\] {
+    letter-spacing: 0 !important;
+  }
+
+  .rounded-\[32px\],
+  .rounded-\[48px\],
+  .rounded-3xl {
+    border-radius: var(--apple-radius-card) !important;
   }
 
   /* Hide scrollbars but keep functionality */
@@ -46,10 +81,11 @@
   }
 
   .game-card {
-    background: linear-gradient(180deg, var(--color-surface-elevated) 0%, var(--color-surface-card) 100%);
+    background: var(--color-surface-card);
     border: 1px solid var(--color-border);
-    border-radius: 18px;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+    border-radius: var(--apple-radius-card);
+    box-shadow: 0 18px 50px var(--color-shadow);
+    backdrop-filter: blur(28px) saturate(180%);
   }
 
   .digit-btn {
@@ -61,68 +97,72 @@
   }
 
   .cred-card {
-    background: linear-gradient(180deg, var(--color-surface-elevated) 0%, var(--color-surface-card) 100%);
+    background: var(--color-surface-card);
     border: 1px solid var(--color-border);
-    border-radius: 18px;
+    border-radius: var(--apple-radius-card);
     padding: 20px;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 18px 50px var(--color-shadow);
+    backdrop-filter: blur(28px) saturate(180%);
   }
 
   .cred-small-card {
-    background: var(--color-surface-card);
+    background: var(--color-surface-elevated);
     border: 1px solid var(--color-border);
-    border-radius: 14px;
+    border-radius: 18px;
     padding: 16px;
+    backdrop-filter: blur(20px) saturate(160%);
   }
 
   .cred-cta-primary {
-    height: 52px;
+    min-height: 50px;
+    height: 50px;
     width: 100%;
-    border-radius: 12px;
+    border-radius: var(--apple-radius-control);
     background: var(--color-cta-primary);
     color: #FFFFFF;
-    font-size: 15px;
-    font-weight: 700;
-    letter-spacing: 0.2px;
-    box-shadow: 0 12px 32px rgba(79, 91, 255, 0.28);
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 0;
+    box-shadow: none;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    transition: all 160ms ease;
-    text-transform: lowercase;
+    transition: transform 160ms ease, opacity 160ms ease, background-color 160ms ease;
+    text-transform: none;
   }
   .cred-cta-primary:active {
-    transform: scale(0.98);
+    transform: scale(0.985);
     opacity: 0.9;
   }
 
   .cred-cta-secondary {
-    height: 48px;
+    min-height: 46px;
+    height: 46px;
     width: 100%;
-    border-radius: 12px;
-    background: var(--color-surface-deep);
+    border-radius: var(--apple-radius-control);
+    background: var(--color-surface-elevated);
     color: var(--color-text-primary);
     border: 1px solid var(--color-border);
-    font-size: 14px;
+    font-size: 16px;
     font-weight: 600;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    transition: all 160ms ease;
-    text-transform: lowercase;
+    transition: transform 160ms ease, opacity 160ms ease, background-color 160ms ease;
+    text-transform: none;
   }
   .cred-cta-secondary:active {
-    transform: scale(0.98);
+    transform: scale(0.985);
     opacity: 0.9;
   }
 
   .cred-icon-container {
     width: 44px;
     height: 44px;
-    border-radius: 12px;
-    background: #151922;
+    border-radius: 13px;
+    background: var(--color-surface-elevated);
     border: 1px solid var(--color-border);
     display: flex;
     align-items: center;
@@ -130,59 +170,82 @@
   }
 
   .cred-heading-hero {
-    font-size: 36px;
-    font-weight: 800;
-    line-height: 110%;
-    letter-spacing: -0.8px;
+    font-size: clamp(34px, 5vw, 56px);
+    font-weight: 700;
+    line-height: 1.04;
+    letter-spacing: -0.035em;
     color: var(--color-text-primary);
   }
 
   .cred-heading-page {
-    font-size: 28px;
-    font-weight: 750;
-    line-height: 120%;
-    letter-spacing: -0.5px;
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
     color: var(--color-text-primary);
   }
 
   .cred-heading-card {
-    font-size: 20px;
-    font-weight: 700;
-    line-height: 120%;
-    letter-spacing: -0.3px;
+    font-size: 21px;
+    font-weight: 650;
+    line-height: 1.18;
+    letter-spacing: -0.02em;
     color: var(--color-text-primary);
   }
 
   .cred-subheading {
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 400;
-    line-height: 145%;
+    line-height: 1.45;
     color: var(--color-text-secondary);
   }
 
   .cred-label {
-    font-family: var(--font-mono);
-    font-size: 11px;
+    font-family: var(--font-sans);
+    font-size: 12px;
     font-weight: 600;
-    line-height: 120%;
-    letter-spacing: 0.8px;
-    text-transform: uppercase;
+    line-height: 1.2;
+    letter-spacing: 0;
+    text-transform: none;
     color: var(--color-text-muted);
   }
 
   .cred-large-number {
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 34px;
     font-weight: 700;
-    line-height: 110%;
-    letter-spacing: -1px;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
     color: var(--color-text-primary);
   }
 
   .cred-reward-card {
-    background: linear-gradient(135deg, var(--color-gold) 0%, #8F6F2F 100%);
-    border-radius: 20px;
+    background: rgba(255, 214, 10, 0.18);
+    border: 1px solid rgba(255, 214, 10, 0.26);
+    border-radius: var(--apple-radius-card);
     padding: 22px;
-    box-shadow: 0 20px 50px rgba(215, 181, 109, 0.22);
+    box-shadow: none;
+  }
+
+  .apple-glass {
+    background: var(--color-surface-card);
+    border: 1px solid var(--color-border);
+    box-shadow: 0 18px 50px var(--color-shadow);
+    backdrop-filter: blur(28px) saturate(180%);
+  }
+
+  .apple-vibrant-blue { color: var(--color-cta-primary); }
+  .apple-vibrant-green { color: var(--color-success); }
+  .apple-vibrant-orange { color: var(--color-warning); }
+  .apple-vibrant-red { color: var(--color-error); }
+  .apple-vibrant-yellow { color: var(--color-gold); }
+
+  @supports not ((backdrop-filter: blur(1px))) {
+    .cred-card,
+    .cred-small-card,
+    .game-card,
+    .apple-glass {
+      background: #1C1C1E;
+    }
   }
 }

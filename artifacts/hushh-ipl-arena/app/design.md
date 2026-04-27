@@ -1,4 +1,20 @@
-# CRED-Inspired App Design Guidelines
+# Hushh IPL Arena Visual Direction
+
+## Current Direction: Apple-Style Dark iOS Surface
+
+This artifact now targets an Apple-inspired, clean iOS-style web app surface. Do not clone Apple-owned screens, assets, app icons, or trade dress. Use the public Human Interface Guidelines as implementation guidance:
+
+- Use the system font stack: `-apple-system`, `BlinkMacSystemFont`, `SF Pro Text`, `SF Pro Display`, `Helvetica Neue`, `Helvetica`, `Arial`, `sans-serif`.
+- Use system-style vibrant colors sparingly: blue for primary action, green for success, orange/yellow for reward states, red for destructive/error states, purple/pink only as secondary accents.
+- Prefer grouped dark materials: black app background, translucent dark cards, subtle borders, and blur-backed surfaces.
+- Keep controls at least 44px tall for touch ergonomics.
+- Avoid all-caps, dense helper copy, decorative blobs, heavy gradients, and excessive shadows.
+- Use color plus labels/icons so state is not communicated by color alone.
+- Keep each screen focused on the next user action.
+
+The older CRED-inspired notes below are retained only as historical context for the downloaded source. New work should follow the Apple-style direction above.
+
+# Historical CRED-Inspired App Design Guidelines
 
 > This is a CRED-inspired premium design system for building a dark, luxury, fintech-style mobile app.
 > Do not copy CRED directly. Use this as inspiration for layout, hierarchy, colors, CTA, cards, icons, typography, and motion.

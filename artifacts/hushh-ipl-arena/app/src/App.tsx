@@ -108,7 +108,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F0F7FF] text-slate-800 font-sans overflow-x-hidden relative">
+    <div className="min-h-screen font-sans overflow-x-hidden relative" style={{ backgroundColor: 'var(--color-bg-screen)', color: 'var(--color-text-primary)' }}>
       <div className="max-w-7xl mx-auto min-h-screen flex flex-col items-center">
         <main className="w-full max-w-lg lg:max-w-5xl xl:max-w-7xl flex-1 flex flex-col relative sm:px-4">
           <AnimatePresence mode="wait">

@@ -180,21 +180,21 @@ export default function Matchmaking({ profile, onMatchFound, onCancel }: Matchma
       style={{ backgroundColor: 'var(--color-bg-screen)' }}
     >
       <div className="relative mb-12">
-        <div className="w-32 h-32 rounded-3xl flex items-center justify-center relative overflow-hidden" style={{ background: 'var(--color-surface-elevated)', border: '1px solid var(--color-border)', boxShadow: '0 20px 60px rgba(0,0,0,0.35)' }}>
+        <div className="apple-glass w-28 h-28 rounded-3xl flex items-center justify-center relative overflow-hidden">
            <div className="absolute inset-0 bg-white/5 animate-pulse" />
            <Loader2 className="w-12 h-12 animate-spin relative z-10" style={{ color: 'var(--color-cta-primary)' }} />
         </div>
-        <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 text-white text-[10px] font-bold px-4 py-1.5 rounded-full shadow-xl whitespace-nowrap z-20 lowercase" style={{ background: 'var(--color-surface-deep)', border: '1px solid var(--color-border)' }}>
-           scanning areas...
+        <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 text-white text-sm font-semibold px-4 py-1.5 rounded-full whitespace-nowrap z-20" style={{ background: 'var(--color-surface-deep)', border: '1px solid var(--color-border)' }}>
+           Scanning arena
         </div>
       </div>
 
-      <h2 className="cred-heading-page mb-2 lowercase text-center">searching the arena</h2>
+      <h2 className="cred-heading-page mb-2 text-center">Finding a ranked match</h2>
 
       <div className="px-5 py-2 rounded-full mb-12 flex items-center gap-3" style={{ background: 'var(--color-surface-elevated)', border: '1px solid var(--color-border)' }}>
         <div className="w-2 h-2 rounded-full bg-[var(--color-success)] animate-pulse" />
-        <p className="cred-label" style={{ textTransform: 'lowercase' }}>
-          matching from global pool
+        <p className="cred-label">
+          Global pool
         </p>
       </div>
 
@@ -212,22 +212,22 @@ export default function Matchmaking({ profile, onMatchFound, onCancel }: Matchma
           <div className="w-20 h-20 rounded-2xl flex items-center justify-center border transition-colors animate-pulse" style={{ background: 'transparent', borderColor: 'var(--color-border)' }}>
             <span className="text-3xl font-bold" style={{ color: 'var(--color-border)' }}>?</span>
           </div>
-          <span className="cred-label" style={{ color: 'var(--color-text-muted)' }}>scouting...</span>
+          <span className="cred-label" style={{ color: 'var(--color-text-muted)' }}>Waiting</span>
         </div>
       </div>
 
       <div className="flex flex-col w-full max-w-sm gap-2">
         <div className="text-center mb-2">
-          <p className="cred-label" style={{ textTransform: 'lowercase' }}>
+          <p className="cred-label">
             {status === 'joining'
-              ? 'locking opponent...'
-              : 15 - timer > 0 ? `auto-match with hushh bot in ${15 - timer}s...` : 'starting match with hushh bot...'}
+              ? 'Locking opponent'
+              : 15 - timer > 0 ? `Auto-match with bot in ${15 - timer}s` : 'Starting bot match'}
           </p>
         </div>
 
         {timer >= 5 && (
           <div className="flex flex-col items-center gap-3 w-full p-4 rounded-2xl mb-4" style={{ background: 'var(--color-surface-elevated)', border: '1px solid var(--color-border)' }}>
-             <span className="cred-label mb-1" style={{ textTransform: 'lowercase' }}>play vs ai (select difficulty)</span>
+             <span className="cred-label mb-1">Play bot match</span>
              <div className="flex gap-2 w-full">
                 <motion.button
                   initial={{ y: 20, opacity: 0 }}
@@ -264,7 +264,7 @@ export default function Matchmaking({ profile, onMatchFound, onCancel }: Matchma
           className="cred-cta-secondary bg-transparent border-none !shadow-none !text-[var(--color-text-muted)] hover:!text-[var(--color-text-primary)]"
         >
           <X className="w-5 h-5" />
-          abort launch
+          Cancel
         </button>
       </div>
     </motion.div>
